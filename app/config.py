@@ -16,6 +16,7 @@ class Settings(BaseSettings):
     database_url: str = "postgresql://fintech:fintech@localhost:5432/fintech"
     debug: bool = False
     project_name: str = "Fintech API"
+    api_key: str = "default-api-key-change-in-production"
 
 
 settings = Settings()

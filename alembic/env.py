@@ -5,7 +5,12 @@ from sqlalchemy import engine_from_config, pool
 
 from app.config import settings
 from app.database import Base
-from app.models import Item  # noqa: F401 — import so Base has all models
+from app.models import (  # noqa: F401 — import so Base has all models
+    Activity,
+    Building,
+    Organization,
+    PhoneNumber,
+)
 
 config = context.config
 if config.config_file_name is not None:

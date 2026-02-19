@@ -1,17 +1,17 @@
-"""Common Pydantic schemas."""
+"""Общие Pydantic схемы."""
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 
 class Message(BaseModel):
-    """Generic message response."""
+    """Общий ответ с сообщением."""
 
-    detail: str
+    detail: str = Field(..., description="Текст сообщения")
 
 
 class PaginatedMeta(BaseModel):
-    """Metadata for paginated list responses."""
+    """Метаданные для пагинированных списков."""
 
-    total: int
-    limit: int
-    offset: int
+    total: int = Field(..., description="Общее количество элементов")
+    limit: int = Field(..., description="Лимит элементов на странице")
+    offset: int = Field(..., description="Смещение для пагинации")

@@ -1,4 +1,4 @@
-"""FastAPI application entry point."""
+"""Точка входа приложения FastAPI."""
 
 from contextlib import asynccontextmanager
 
@@ -11,12 +11,14 @@ from app.config import settings
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    """Startup and shutdown events."""
+    """События запуска и остановки приложения."""
     yield
 
 
 app = FastAPI(
     title=settings.project_name,
+    description="REST API для справочника организаций с поддержкой зданий и древовидной структуры деятельностей",
+    version="1.0.0",
     debug=settings.debug,
     lifespan=lifespan,
 )
