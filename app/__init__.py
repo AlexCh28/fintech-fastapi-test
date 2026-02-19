@@ -1,0 +1,1 @@
+"""Fintech REST API application."""
